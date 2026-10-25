@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+// Use an app-local session dir; the shared cPanel dir can be unreadable/full.
+$sessionDir = dirname(__DIR__) . '/data/sessions';
+if (!is_dir($sessionDir)) {
+    @mkdir($sessionDir, 0700, true);
+}
+if (is_dir($sessionDir) && is_writable($sessionDir)) {
+    session_save_path($sessionDir);
+}
 session_name('popcornsilo');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
