@@ -1,4 +1,8 @@
+# Local configuration
+/config.local.php
+
 # Local data store and uploaded files
 /data/*.json
+/data/sessions/
 /uploads/*
 !/uploads/.htaccess

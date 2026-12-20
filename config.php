@@ -1,8 +1,8 @@
 <?php
 // Popcorn Silo configuration
 //
-// Fill in the MySQL credentials below to use a MySQL database.
-// If they are blank, the driver is missing, or the connection fails,
+// Copy config.local.example.php to config.local.php to override these defaults.
+// If MySQL credentials are blank, the driver is missing, or the connection fails,
 // the app automatically falls back to local JSON files in 'data_dir'.
 
 return [

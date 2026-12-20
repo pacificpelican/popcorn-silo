@@ -5,7 +5,22 @@ declare(strict_types=1);
 function config(): array {
     static $cfg = null;
     if ($cfg === null) {
-        $cfg = require dirname(__DIR__) . '/config.php';
+        $defaults = require dirname(__DIR__) . '/config.php';
+        $localPath = dirname(__DIR__) . '/config.local.php';
+        if (is_file($localPath)) {
+            $local = require $localPath;
+            if (!is_array($local)) {
+                throw new UnexpectedValueException('config.local.php must return an array.');
+            }
+            // Merge sections by setting name so list values can be replaced or cleared.
+            foreach (['mysql', 'registration'] as $section) {
+                if (array_key_exists($section, $local)) {
+                    $local[$section] = array_replace($defaults[$section], $local[$section]);
+                }
+            }
+            $defaults = array_replace($defaults, $local);
+        }
+        $cfg = $defaults;
         foreach (['upload_dir', 'data_dir'] as $key) {
             if (!is_dir($cfg[$key])) {
                 mkdir($cfg[$key], 0775, true);

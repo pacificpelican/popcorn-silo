@@ -25,6 +25,10 @@ php -S localhost:8000
 
 Then open http://localhost:8000 — the app creates `data/` and `uploads/` automatically and uses the local JSON store.
 
+## Local configuration
+
+Copy [config.local.example.php](config.local.example.php) to `config.local.php` in the project root and uncomment only the settings you want to change. The local file is ignored by Git. Omitted settings, including individual settings under `'mysql'` and `'registration'`, keep their defaults from [config.php](config.php). When set locally, `'invite_codes'` replaces the entire default list; use `[]` to clear it.
+
 ## MySQL setup
 
 1. Create the database:
@@ -33,14 +37,14 @@ Then open http://localhost:8000 — the app creates `data/` and `uploads/` autom
    CREATE DATABASE popcorn_silo CHARACTER SET utf8mb4;
    ```
 
-2. Fill in your credentials in [config.php](config.php).
+2. Set `'username'` and `'password'` under `'mysql'` in `config.local.php`. Override the host, port, or database name if they differ from the defaults.
 3. Reload the app — tables are created automatically on first connection.
 
 If the MySQL credentials are blank, `pdo_mysql` is missing, or the connection fails, the app falls back to local JSON files in `data/` (`users.json`, `files.json`). The debug panel always shows which store is active.
 
 ## Registration & invites
 
-Two knobs in [config.php](config.php) under `'registration'`:
+Two settings you can override in `config.local.php` under `'registration'`:
 
 - `'open' => false` — closes signups entirely; the signup page shows a closed notice and direct POSTs are rejected.
 - `'invite_codes' => ['KERNEL', 'BUTTER']` — when non-empty, the signup form requires one of these codes. Leave empty for open registration.
@@ -48,7 +52,8 @@ Two knobs in [config.php](config.php) under `'registration'`:
 ## Project layout
 
 ```
-config.php          Credentials & paths
+config.php                  Default settings
+config.local.example.php    Template for local overrides
 index.php           Front page: most recent shared file + links
 login.php           Log in
 register.php        Create account
