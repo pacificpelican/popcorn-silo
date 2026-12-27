@@ -8,6 +8,11 @@ if (!is_dir($sessionDir)) {
 }
 if (is_dir($sessionDir) && is_writable($sessionDir)) {
     session_save_path($sessionDir);
+    // Many hosts disable PHP's session GC and rely on a cron job that only cleans
+    // the default dir, so clean ours ourselves: ~1% of requests remove sessions idle 7+ days.
+    ini_set('session.gc_probability', '1');
+    ini_set('session.gc_divisor', '100');
+    ini_set('session.gc_maxlifetime', (string)(7 * 86400));
 }
 session_name('popcornsilo');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
